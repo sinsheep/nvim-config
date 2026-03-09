@@ -1,0 +1,171 @@
+-- Autocmds are automatically loaded on the VeryLazy event
+-- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
+--
+-- Add any additional autocmds here
+-- with `vim.api.nvim_create_autocmd`
+--
+-- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
+-- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+-- local keymap = {}
+-- local opts = {}
+--
+-- function opts:new(instance)
+--   instance = instance
+--     or {
+--       options = {
+--         silent = false,
+--         nowait = false,
+--         expr = false,
+--         noremap = false,
+--       },
+--     }
+--   setmetatable(instance, self)
+--   self.__index = self
+--   return instance
+-- end
+--
+-- function keymap.silent(opt)
+--   return function()
+--     opt.silent = true
+--   end
+-- end
+--
+-- function keymap.noremap(opt)
+--   return function()
+--     opt.noremap = true
+--   end
+-- end
+--
+-- function keymap.expr(opt)
+--   return function()
+--     opt.expr = true
+--   end
+-- end
+--
+-- function keymap.remap(opt)
+--   return function()
+--     opt.remap = true
+--   end
+-- end
+--
+-- function keymap.nowait(opt)
+--   return function()
+--     opt.nowait = true
+--   end
+-- end
+--
+-- function keymap.new_opts(...)
+--   local args = { ... }
+--   local o = opts:new()
+--
+--   if #args == 0 then
+--     return o.options
+--   end
+--
+--   for _, arg in pairs(args) do
+--     if type(arg) == "string" then
+--       o.options.desc = arg
+--     else
+--       arg(o.options)()
+--     end
+--   end
+--   return o.options
+-- end
+--
+-- function keymap.cmd(str)
+--   return "<cmd>" .. str .. "<CR>"
+-- end
+--
+-- -- visual
+-- function keymap.cu(str)
+--   return "<C-u><cmd>" .. str .. "<CR>"
+-- end
+--
+-- --@private
+-- local keymap_set = function(mode, tbl)
+--   vim.validate({
+--     tbl = { tbl, "table" },
+--   })
+--   local len = #tbl
+--   if len < 2 then
+--     vim.notify("keymap must has rhs" .. mode)
+--     return
+--   end
+--
+--   local options = len == 3 and tbl[3] or keymap.new_opts()
+--
+--   vim.keymap.set(mode, tbl[1], tbl[2], options)
+-- end
+--
+-- local function map(mod)
+--   return function(tbl)
+--     vim.validate({
+--       tbl = { tbl, "table" },
+--     })
+--
+--     if type(tbl[1]) == "table" and type(tbl[2]) == "table" then
+--       for _, v in pairs(tbl) do
+--         keymap_set(mod, v)
+--       end
+--     else
+--       keymap_set(mod, tbl)
+--     end
+--   end
+-- end
+-- local nmap, imap, cmap, xmap, vmap = keymap.nmap, keymap.imap, keymap.cmap, keymap.xmap, keymap.vmap
+-- local silent, noremap = keymap.silent, keymap.noremap
+-- local opts = keymap.new_opts
+-- local cmd = keymap.cmd
+--
+-- keymap.nmap = map("n")
+-- keymap.imap = map("i")
+-- keymap.cmap = map("c")
+-- keymap.vmap = map("v")
+-- keymap.xmap = map("x")
+-- keymap.tmap = map("t")
+--
+-- vim.g.mapleader = " "
+--
+-- -- leaderkey
+-- nmap({ " ", "", opts(noremap) })
+-- xmap({ " ", "", opts(noremap) })
+--
+-- -- usage example
+-- nmap({
+--   -- noremal remap
+--   { "s", "<nop>", opts(noremap) },
+--   { "S", cmd("write"), opts(noremap) },
+--   { "Q", cmd("q"), opts(noremap) },
+--   -- close buffer
+--   { "<C-x>k", cmd("bdelete"), opts(noremap, silent) },
+--   -- save
+--   { "<C-s>", cmd("write"), opts(noremap) },
+--   -- yank
+--   { "Y", "y$", opts(noremap) },
+--   -- buffer jump
+--   { "]b", cmd("bn"), opts(noremap) },
+--   { "[b", cmd("bp"), opts(noremap) },
+--   -- remove trailing white space
+--   -- { '<Leader>t', cmd('TrimTrailingWhitespace'), opts(noremap) },
+--   -- window jump
+--   { "<C-h>", "<C-w>h", opts(noremap) },
+--   { "<C-l>", "<C-w>l", opts(noremap) },
+--   { "<C-j>", "<C-w>j", opts(noremap) },
+--   { "<C-k>", "<C-w>k", opts(noremap) },
+--   -- split windows
+--   { "sh", ":set splitright<CR>:vsplit<CR>", opts(noremap) },
+--   { "sl", ":set nosplitright<CR>:vsplit<CR>", opts(noremap) },
+--   { "sj", ":set nosplitbelow<CR>:split<CR>", opts(noremap) },
+--   { "sk", ":set splitbelow<CR>:split<CR>", opts(noremap) },
+-- })
+--
+-- imap({
+--   -- insert mode
+--   { "<C-h>", "<Bs>", opts(noremap) },
+--   { "<C-e>", "<End>", opts(noremap) },
+-- })
+--
+-- -- commandline remap
+-- cmap({ "<C-b>", "<Left>", opts(noremap) })
+--
+-- vmap({ "Y", '"+y', opts(noremap) })
